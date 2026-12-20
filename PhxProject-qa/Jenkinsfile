@@ -22,7 +22,7 @@ pipeline {
             steps {
                 sh '''
                     set -eu
-                    cd PhxProject-qa/Automation
+                    cd PhxProject-qa
                     python3 -m venv .venv
                     .venv/bin/python -m pip install --disable-pip-version-check -r requirements.txt
                 '''
@@ -32,14 +32,14 @@ pipeline {
             steps {
                 sh '''
                     set -eu
-                    cd PhxProject-qa/Automation
+                    cd PhxProject-qa
                     .venv/bin/python -m pytest --headless --browser "$BROWSER" --data-source "$DATA_SOURCE" -m "$SUITE" -n "$WORKERS"
                 '''
             }
             post {
                 always {
-                    junit testResults: 'PhxProject-qa/Automation/reports/results.xml'
-                    archiveArtifacts artifacts: 'PhxProject-qa/Automation/reports/report.html,PhxProject-qa/Automation/reports/results.xml',
+                    junit testResults: 'PhxProject-qa/reports/results.xml'
+                    archiveArtifacts artifacts: 'PhxProject-qa/reports/report.html,PhxProject-qa/reports/results.xml',
                                      fingerprint: true
                 }
             }

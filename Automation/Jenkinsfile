@@ -1,0 +1,48 @@
+pipeline {
+    agent { label 'linux' }
+
+    options {
+        disableConcurrentBuilds()
+        timeout(time: 30, unit: 'MINUTES')
+    }
+
+    parameters {
+        choice(name: 'SUITE', choices: ['smoke', 'regression', 'negative', 'e2e'],
+               description: 'Select a pytest marker')
+        choice(name: 'DATA_SOURCE', choices: ['json', 'excel', 'both'],
+               description: 'Choose the login and shopping data files')
+        choice(name: 'BROWSER', choices: ['chrome', 'firefox', 'edge'],
+               description: 'Choose a browser installed on this agent')
+        choice(name: 'WORKERS', choices: ['0', '2'],
+               description: '0 runs sequentially. 2 runs two workers.')
+    }
+
+    stages {
+        stage('Install test dependencies') {
+            steps {
+                sh '''
+                    set -eu
+                    cd Automation
+                    python3 -m venv .venv
+                    .venv/bin/python -m pip install --disable-pip-version-check -r requirements.txt
+                '''
+            }
+        }
+        stage('Run UI tests') {
+            steps {
+                sh '''
+                    set -eu
+                    cd Automation
+                    .venv/bin/python -m pytest --headless --browser "$BROWSER" --data-source "$DATA_SOURCE" -m "$SUITE" -n "$WORKERS"
+                '''
+            }
+            post {
+                always {
+                    junit testResults: 'Automation/reports/results.xml'
+                    archiveArtifacts artifacts: 'Automation/reports/report.html,Automation/reports/results.xml',
+                                     fingerprint: true
+                }
+            }
+        }
+    }
+}

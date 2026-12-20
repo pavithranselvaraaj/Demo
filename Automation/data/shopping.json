@@ -1,0 +1,12 @@
+{
+  "product": {
+    "slug": "sauce-labs-backpack",
+    "name": "Sauce Labs Backpack",
+    "price": "29.99"
+  },
+  "customer": {
+    "first_name": "Test",
+    "last_name": "Learner",
+    "postal_code": "600001"
+  }
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhxProject · Scheduling demo</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#eef3f6;color:#17304a}
+main{max-width:38rem;margin:6vh auto;padding:1rem 1.25rem}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header b{font-size:1.25rem}small{color:#476179}
+section{padding:1.5rem;margin:1rem 0;background:white;border:1px solid #cedde4;border-radius:14px}
+h1{font-size:1.5rem;margin:0 0 .75rem}input,button{font:inherit;border-radius:7px;padding:.65rem .9rem}
+input{width:100%;display:block;border:1px solid #7292a8;margin:.4rem 0 1rem;color:inherit}
+button{background:#005f58;font-weight:600;color:white;border:0;cursor:pointer}
+button:hover{background:#00453f}button:focus-visible,input:focus-visible{outline:3px solid #2180ee;outline-offset:2px}
+ul{list-style:none;padding:0}li button{display:flex;justify-content:space-between;width:100%;margin:.4rem 0;background:#e7f4f2;color:#004c49}
+li button:hover{background:#c4e7e1}output{display:block;color:#9b3025}
+article{border-left:4px solid #007467;padding:.35rem 1rem;background:#f2f7fa}
+h2{font-size:1.2rem;margin:.4rem 0}
+</style>
+</head>
+<body>
+<main>
+<header><b>PhxProject</b><small>Fictional data · Local demo</small></header>
+<section id="login">
+  <h1>Demo sign-in</h1>
+  <p>Use the sample alias <b>tester</b>. This page works offline.</p>
+  <form id="access"><label>Demo alias<input id="alias" required autocomplete="off"></label>
+    <button>Continue</button><output id="error" role="alert"></output>
+  </form>
+</section>
+<section id="products" hidden>
+  <h1>Choose a workspace</h1><button id="schedule">Scheduling</button>
+</section>
+<section id="workspace" hidden>
+  <h1>Scheduling</h1><schedule-menu></schedule-menu>
+  <div id="directory" hidden>
+    <p><label>Find a client<input id="query" type="search" autocomplete="off" placeholder="Try Rivera or C-102"></label></p>
+    <p id="status" role="status"></p>
+    <ul id="results"></ul>
+    <article id="profile" hidden><h2 id="name"></h2><p id="client-id"></p></article>
+  </div>
+</section>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const clients = [
+  {id:'C-101', name:'Avery Rivera'},
+  {id:'C-102', name:'Sam Rivera'},
+  {id:'C-103', name:'Jamie Chen'}
+];
+byId('access').onsubmit = event => {
+  event.preventDefault();
+  if (byId('alias').value.trim() !== 'tester') {
+    byId('error').textContent='Use the demo alias tester.';
+    return;
+  }
+  byId('login').hidden=true;
+  byId('products').hidden=false;
+};
+byId('schedule').onclick = () => {
+  byId('products').hidden=true;
+  byId('workspace').hidden=false;
+};
+const root=document.querySelector('schedule-menu').attachShadow({mode:'open'});
+root.innerHTML='<style>button{font:600 16px system-ui;padding:10px 16px;color:#fff;background:#005f58;border:none;border-radius:7px;cursor:pointer}</style><button id="clients">Clients</button> <button id="profiles" hidden>Client profiles</button>';
+root.getElementById('clients').onclick=()=>root.getElementById('profiles').hidden=false;
+root.getElementById('profiles').onclick=()=>{
+  byId('directory').hidden=false;
+  byId('query').focus();
+};
+byId('query').oninput=()=>{
+  const query=byId('query').value.trim().toLowerCase();
+  byId('profile').hidden=true;
+  byId('results').replaceChildren();
+  byId('status').textContent='';
+  if (!query) return;
+  const found=clients.filter(c=>c.name.toLowerCase().includes(query)||c.id.toLowerCase()===query);
+  byId('status').textContent=found.length ? 'Matches: '+found.length : 'No clients found';
+  for(const client of found){
+    const item=document.createElement('li'), button=document.createElement('button');
+    button.dataset.client=client.id;
+    button.textContent=client.name+' · '+client.id;
+    button.onclick=()=>{
+      byId('name').textContent=client.name;
+      byId('client-id').textContent=client.id;
+      byId('profile').hidden=false;
+    };
+    item.append(button);
+    byId('results').append(item);
+  }
+};
+</script>
+</body>
+</html>

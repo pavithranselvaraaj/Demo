@@ -1,0 +1,14 @@
+.venv/
+venv/
+.idea/
+.vscode/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.ini
+!pytest.ini
+.env*
+*.pkl
+*.xls*
+*.log
+reports/

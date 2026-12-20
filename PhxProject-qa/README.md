@@ -6,6 +6,8 @@ A browser automation sample for a scheduling workflow. Two clients share a surna
 
 This is a self-contained portfolio adaptation. It uses fictional clients and a simulated sign-in. All UI interactions run against a local HTML file. No external application account, API or company data is required.
 
+[Try the interactive demo](https://pavithran-selvaraj-qa.elatedjoy2048.chatgpt.site/demo/index.html) · [View the QA portfolio](https://pavithran-selvaraj-qa.elatedjoy2048.chatgpt.site/)
+
 ## Run the seven test cases
 
 Install Python 3.10 or newer and Chrome. Clone the repository and enter the project folder.

@@ -2,11 +2,9 @@
 
 **Pavithran Selvaraj** · Python · Selenium WebDriver · pytest · Page Object Model
 
-A browser automation sample for a scheduling workflow. Two clients share a surname. The test searches for both, selects the second person by ID and checks the displayed name and ID. A separate test checks that a failed search clears the previous profile.
+I automated a scheduling workflow from sign-in and workspace selection to opening a client profile. I separated the Selenium page objects from the pytest assertions, built reusable browser fixtures and used explicit waits to navigate an open Shadow DOM menu. The tests check that the correct record opens when two clients share a surname and that a failed search clears the previous profile.
 
 This is a self-contained portfolio adaptation. It uses fictional clients and a simulated sign-in. All UI interactions run against a local HTML file. No external application account, API or company data is required.
-
-[Try the interactive demo](https://pavithran-selvaraj-qa.elatedjoy2048.chatgpt.site/demo/index.html) · [View the QA portfolio](https://pavithran-selvaraj-qa.elatedjoy2048.chatgpt.site/)
 
 ## Run the seven test cases
 
